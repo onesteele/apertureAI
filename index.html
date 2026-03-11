@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApertureAI - Intelligent Access Control & Security</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --secondary: #06b6d4;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --glass-bg: rgba(255, 255, 255, 0.03);
+      --glass-bg-strong: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.06);
+      --glass-border-highlight: rgba(255, 255, 255, 0.12);
+      --glass-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+      --glow-primary: 0 0 60px rgba(99, 102, 241, 0.4);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a0f;
+      color: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animated Background */
+    .background-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .gradient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.4;
+      animation: float 25s infinite ease-in-out;
+    }
+
+    .gradient-orb:nth-child(1) {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+      top: -200px;
+      left: -100px;
+      animation-delay: 0s;
+    }
+
+    .gradient-orb:nth-child(2) {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+      bottom: -150px;
+      right: -100px;
+      animation-delay: -10s;
+    }
+
+    .gradient-orb:nth-child(3) {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: -5s;
+    }
+
+    /* Smooth Grid Pattern */
+    .grid-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+      background-size: 100px 100px;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      20% {
+        transform: translate(100px, -80px) scale(1.05);
+      }
+      40% {
+        transform: translate(-50px, 60px) scale(0.95);
+      }
+      60% {
+        transform: translate(-80px, -40px) scale(1.02);
+      }
+      80% {
+        transform: translate(60px, 80px) scale(0.98);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+      }
+      50% {
+        box-shadow: 0 0 50px rgba(99, 102, 241, 0.6);
+      }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes borderGlow {
+      0%, 100% { border-color: rgba(99, 102, 241, 0.3); }
+      50% { border-color: rgba(99, 102, 241, 0.6); }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(60px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* License Plate Recognition Animation */
+    .lpr-animation {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 45vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    .lpr-camera-frame {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(10, 10, 15, 0.8) 0%, rgba(10, 10, 15, 0.4) 50%, rgba(10, 10, 15, 0.9) 100%);
+      border-left: 1px solid rgba(99, 102, 241, 0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .lpr-scanning-line {
+      position: absolute;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+      box-shadow: 0 0 20px var(--primary), 0 0 40px var(--secondary);
+      animation: scanDown 2.5s ease-in-out infinite;
+    }
+
+    @keyframes scanDown {
+      0% { top: -10%; opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { top: 110%; opacity: 0; }
+    }
+
+    .lpr-plate-container {
+      position: relative;
+      margin: 20px 0;
+    }
+
+    .lpr-plate {
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+      color: #1a1a1a;
+      padding: 25px 45px;
+      font-family: 'Courier New', monospace;
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: 8px;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      position: relative;
+      min-width: 320px;
+      text-transform: uppercase;
+      border: 2px solid #ccc;
+    }
+
+    .lpr-plate::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 6px 6px 0 0;
+    }
+
+    .lpr-plate::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 0 0 6px 6px;
+    }
+
+    .lpr-bounding-box {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      pointer-events: none;
+      animation: boxPulse 1.5s ease-in-out infinite;
+    }
+
+    .lpr-bounding-box::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      right: -8px;
+      bottom: -8px;
+      border: 1px solid var(--secondary);
+      border-radius: 14px;
+      opacity: 0.5;
+      animation: boxPulse 1.5s ease-in-out infinite 0.3s;
+    }
+
+    @keyframes boxPulse {
+      0%, 100% {
+        opacity: 0.6;
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+      }
+      50% {
+        opacity: 1;
+        box-shadow: 0 0 40px rgba(99, 102, 241, 0.8), 0 0 80px rgba(134, 239, 172, 0.4);
+      }
+    }
+
+    .lpr-corner {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border: 3px solid var(--primary);
+      transition: all 0.3s ease;
+    }
+
+    .lpr-corner.top-left { top: -5px; left: -5px; border-right: none; border-bottom: none; }
+    .lpr-corner.top-right { top: -5px; right: -5px; border-left: none; border-bottom: none; }
+    .lpr-corner.bottom-left { bottom: -5px; left: -5px; border-right: none; border-top: none; }
+    .lpr-corner.bottom-right { bottom: -5px; right: -5px; border-left: none; border-top: none; }
+
+    .lpr-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 30px;
+      padding: 12px 24px;
+      background: rgba(99, 102, 241, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 50px;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    .lpr-status-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: blink 1s ease-in-out infinite;
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .lpr-status-text {
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .lpr-vehicle-preview {
+      position: absolute;
+      bottom: 40px;
+      left: 40px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 20px;
+      background: rgba(10, 10, 15, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .lpr-vehicle-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .lpr-vehicle-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .lpr-vehicle-type {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .lpr-vehicle-id {
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 3px;
+    }
+
+    .lpr-vehicle-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: rgba(134, 239, 172, 0.15);
+      border: 1px solid rgba(134, 239, 172, 0.3);
+      border-radius: 20px;
+      font-size: 0.7rem;
+      color: var(--success);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .lpr-data-overlay {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+    }
+
+    .lpr-data-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 8px 16px;
+      background: rgba(10, 10, 15, 0.5);
+      backdrop-filter: blur(5px);
+      border-radius: 6px;
+      border-left: 2px solid var(--primary);
+      min-width: 180px;
+    }
+
+    .lpr-data-label {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .lpr-data-value {
+      color: white;
+      font-weight: 600;
+    }
+
+    .lpr-confidence {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      background: linear-gradient(135deg, var(--success) 0%, #10b981 100%);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(134, 239, 172, 0.4);
+      animation: confidencePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes confidencePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal-left.active,
+    .reveal-right.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Navigation */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 5%;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav.scrolled {
+      background: rgba(10, 10, 15, 0.7);
+      backdrop-filter: blur(30px) saturate(180%);
+      -webkit-backdrop-filter: blur(30px) saturate(180%);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 0%, var(--primary) 50%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .cta-button {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 16px 36px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--glow-primary);
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 40px rgba(99, 102, 241, 0.6);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 5% 80px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 1000px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      padding: 12px 24px;
+      border-radius: 50px;
+      margin-bottom: 30px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero-badge span {
+      color: var(--success);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 25px;
+      letter-spacing: -2px;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #fff 0%, var(--primary) 40%, var(--secondary) 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .subtitle {
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      color: rgba(255, 255, 255, 0.7);
+      max-width: 700px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease-out 0.6s both;
+    }
+
+    .cta-button.secondary {
+      background: transparent;
+      border: 2px solid var(--glass-border);
+      color: white;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+    }
+
+    .cta-button.secondary:hover {
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.1);
+      transform: translateY(-3px);
+    }
+
+    /* Stats Section */
+    .stats-section {
+      padding: 80px 5%;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 40px 30px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 30px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 15px;
+    }
+
+    .stat-label {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1.1rem;
+    }
+
+    /* How It Works */
+    .how-it-works {
+      padding: 120px 5%;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .section-header p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .steps-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .step-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 50px 40px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .step-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .step-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    .step-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .step-number {
+      font-size: 4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 25px;
+      line-height: 1;
+      animation: spinSlow 20s linear infinite;
+    }
+
+    .step-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .step-card p {
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.7;
+    }
+
+    /* Features */
+    .features {
+      padding: 120px 5%;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 50px 40px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(6, 182, 212, 0.2) 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 25px;
+      font-size: 1.8rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .feature-card p {
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.7;
+    }
+
+    /* Pricing */
+    .pricing {
+      padding: 120px 5%;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 40px;
+      padding: 60px 50px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+
+    .pricing-card.featured::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: 20px;
+      right: -35px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: 8px 40px;
+      transform: rotate(45deg);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .pricing-header h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .pricing-price {
+      margin: 30px 0;
+    }
+
+    .price-amount {
+      font-size: 4rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .price-period {
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 10px;
+      font-size: 1.1rem;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin: 30px 0;
+    }
+
+    .pricing-features li {
+      padding: 15px 0;
+      color: rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .pricing-features li:last-child {
+      border-bottom: none;
+    }
+
+    .pricing-features li i {
+      color: var(--success);
+      font-size: 1.2rem;
+    }
+
+    .pricing-card .cta-button {
+      width: 100%;
+      text-align: center;
+      padding: 18px 30px;
+      border-radius: 25px;
+      font-size: 1.1rem;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      padding: 120px 5%;
+      background: rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .cta-box {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 80px 60px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+      border: 1px solid var(--glass-border);
+      border-radius: 50px;
+      backdrop-filter: blur(20px);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .cta-box p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(20px) saturate(180%);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      max-width: 500px;
+      width: 90%;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.85) 100%);
+      border: 1px solid var(--glass-border-highlight);
+      border-radius: 30px;
+      padding: 50px 40px;
+      position: relative;
+      transform: scale(0.8) translateY(30px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(99, 102, 241, 0.15);
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .modal-content h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .modal-content p {
+      color: rgba(255, 255, 255, 0.6);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 15px;
+      color: #fff;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15), 0 4px 20px rgba(99, 102, 241, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .submit-button {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border: none;
+      border-radius: 15px;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .submit-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 40px rgba(99, 102, 241, 0.5);
+    }
+
+    /* FAQ */
+    .faq {
+      padding: 120px 5%;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .faq-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      margin-bottom: 15px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .faq-item:hover {
+      border-color: var(--primary);
+    }
+
+    .faq-question {
+      padding: 25px 30px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .faq-question:hover {
+      color: var(--primary);
+    }
+
+    .faq-question i {
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .faq-answer p {
+      padding: 0 30px 25px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.7;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 60px 5% 30px;
+      text-align: center;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .footer-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 0%, var(--primary) 50%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+    }
+
+    .footer p {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .pricing-card {
+        padding: 40px 30px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="background-animation">
+    <div class="gradient-orb"></div>
+    <div class="gradient-orb"></div>
+    <div class="gradient-orb"></div>
+  </div>
+  <div class="grid-pattern"></div>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-content">
+      <div class="logo">ApertureAI</div>
+      <ul class="nav-links">
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <button class="cta-button" onclick="openModal()">Get Started</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <!-- License Plate Recognition Animation -->
+    <div class="lpr-animation">
+      <div class="lpr-camera-frame">
+        <div class="lpr-scanning-line"></div>
+
+        <div class="lpr-plate-container">
+          <div class="lpr-bounding-box">
+            <div class="lpr-corner top-left"></div>
+            <div class="lpr-corner top-right"></div>
+            <div class="lpr-corner bottom-left"></div>
+            <div class="lpr-corner bottom-right"></div>
+          </div>
+          <div class="lpr-plate">
+            7KXN492
+            <span class="lpr-confidence">98.7%</span>
+          </div>
+        </div>
+
+        <div class="lpr-status">
+          <div class="lpr-status-dot"></div>
+          <span class="lpr-status-text">System Active | Scanning</span>
+        </div>
+
+        <div class="lpr-vehicle-preview">
+          <div class="lpr-vehicle-icon">
+            <i class="fas fa-car-side"></i>
+          </div>
+          <div class="lpr-vehicle-info">
+            <span class="lpr-vehicle-type">Vehicle Detected</span>
+            <div>
+              <span class="lpr-vehicle-id">7KXN492</span>
+              <span class="lpr-vehicle-status">Access Granted</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lpr-data-overlay">
+          <div class="lpr-data-item">
+            <span class="lpr-data-label">TIME</span>
+            <span class="lpr-data-value" id="lpr-time">00:00:00</span>
+          </div>
+          <div class="lpr-data-item">
+            <span class="lpr-data-label">CAMERA</span>
+            <span class="lpr-data-value">GATE-01</span>
+          </div>
+          <div class="lpr-data-item">
+            <span class="lpr-data-label">SPEED</span>
+            <span class="lpr-data-value">12 MPH</span>
+          </div>
+          <div class="lpr-data-item">
+            <span class="lpr-data-label">LOCATION</span>
+            <span class="lpr-data-value">MAIN ENTRANCE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-shield-alt" style="color: var(--success);"></i>
+        <span>99.3% Accuracy | Zero False Alarms</span>
+      </div>
+      <h1>
+        Intelligent Access Control<br>
+        <span class="gradient-text">For Gated Communities</span><br>
+        AI-Powered Security That Never Sleeps
+      </h1>
+      <p class="subtitle">
+        HOAs and gated communities use ApertureAI's neural network to detect suspicious activity <strong>before</strong> crime happens. Replace expensive gate guards with intelligent, 24/7 automated access control.
+      </p>
+      <div class="hero-buttons">
+        <button class="cta-button" onclick="openModal()">Get Free Security Assessment</button>
+        <button class="cta-button secondary" onclick="document.getElementById('how-it-works').scrollIntoView()">See How It Works</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-number">89%</div>
+        <div class="stat-label">Reduction in Security Breaches</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">0</div>
+        <div class="stat-label">False Alarms (After Calibration)</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">$47K</div>
+        <div class="stat-label">Average Annual Savings Per Community</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number">3.2s</div>
+        <div class="stat-label">Average Threat Response Time</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-header reveal">
+      <h2>How ApertureAI Works</h2>
+      <p>Intelligent access control that replaces expensive labor with cutting-edge AI technology</p>
+    </div>
+    <div class="steps-container">
+      <div class="step-card reveal-left">
+        <div class="step-number">1</div>
+        <h3>License Plate Recognition</h3>
+        <p>Residents access gates instantly via their license plate. Our AI identifies registered plates in 0.3 seconds, no stops required.</p>
+      </div>
+      <div class="step-card reveal-left">
+        <div class="step-number">2</div>
+        <h3>Smart Visitor Kiosks</h3>
+        <p>Visitors scan QR codes from residents, or use our AI voice agent to connect with residents for instant approval.</p>
+      </div>
+      <div class="step-card reveal-right">
+        <div class="step-number">3</div>
+        <h3>Automated Approval</h3>
+        <p>Pre-approved visitor plates are recognized and granted access automatically. Everything happens in seconds.</p>
+      </div>
+      <div class="step-card reveal-right">
+        <div class="step-number">4</div>
+        <h3>24/7 Neural Network Monitoring</h3>
+        <p>Our AI watches constantly for suspicious activity, replacing tired security guards with always-alert intelligence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="section-header reveal">
+      <h2>Why HOAs Choose ApertureAI</h2>
+      <p>Replace labor-intensive security with intelligent, cloud-based automation</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal-left">
+        <div class="feature-icon"><i class="fas fa-car"></i></div>
+        <h3>LPR Access Control</h3>
+        <p>Residents drive through gates instantly. No fobs, no apps, just their license plate recognized in 0.3 seconds.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon"><i class="fas fa-key"></i></div>
+        <h3>Visitor QR Code System</h3>
+        <p>Residents generate one-time QR codes for guests. Scan and go—no phone calls or waiting for approval.</p>
+      </div>
+      <div class="feature-card reveal-left">
+        <div class="feature-icon"><i class="fas fa-microphone-alt"></i></div>
+        <h3>AI Voice Agent</h3>
+        <p>Visitors speak naturally with our AI voice agent, which connects them to residents for instant approval.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon"><i class="fas fa-brain"></i></div>
+        <h3>Predictive Patrol</h3>
+        <p>Neural networks analyze patterns to predict where crimes are likely to happen, not just record what already did.</p>
+      </div>
+      <div class="feature-card reveal-right">
+        <div class="feature-icon"><i class="fas fa-video"></i></div>
+        <h3>Works With Your Cameras</h3>
+        <p>Integrates with 95% of existing systems. We prefer Axis and Lorex cameras for optimal AI performance.</p>
+      </div>
+      <div class="feature-card reveal-right">
+        <div class="feature-icon"><i class="fas fa-cloud"></i></div>
+        <h3>Fully Cloud-Based</h3>
+        <p>No on-site servers. Everything runs in the cloud with enterprise-grade security and uptime guarantees.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <div class="section-header reveal">
+      <h2>Simple, Transparent Pricing</h2>
+      <p>No hidden fees. No camera restrictions. Unlimited access control.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal-left">
+        <div class="pricing-header">
+          <h3>AI Security Package</h3>
+          <p style="color: rgba(255,255,255,0.6);">Perfect for communities with existing access control</p>
+        </div>
+        <div class="pricing-price">
+          <div class="price-amount">$1,997</div>
+          <div class="price-period">per month</div>
+        </div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check-circle"></i> Neural Network Security Platform</li>
+          <li><i class="fas fa-check-circle"></i> 24/7 AI Monitoring</li>
+          <li><i class="fas fa-check-circle"></i> Works with Existing Cameras</li>
+          <li><i class="fas fa-check-circle"></i> Pay Per Camera (Base Package)</li>
+          <li><i class="fas fa-check-circle"></i> Real-Time Analytics Dashboard</li>
+          <li><i class="fas fa-check-circle"></i> Dedicated Account Manager</li>
+          <li><i class="fas fa-check-circle"></i> 90-Day 'Zero Incidents' Guarantee</li>
+        </ul>
+        <button class="cta-button" onclick="openModal()">Get Started</button>
+      </div>
+      <div class="pricing-card featured reveal">
+        <div class="pricing-header">
+          <h3>Full Access Control Package</h3>
+          <p style="color: rgba(255,255,255,0.6);">Complete gate management solution</p>
+        </div>
+        <div class="pricing-price">
+          <div class="price-amount">Custom Quote</div>
+          <div class="price-period">Contact for pricing</div>
+        </div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check-circle"></i> Everything in AI Security Package</li>
+          <li><i class="fas fa-check-circle"></i> Full Gate Access Control</li>
+          <li><i class="fas fa-check-circle"></i> Clubhouse Management</li>
+          <li><i class="fas fa-check-circle"></i> Visitor Kiosk Integration</li>
+          <li><i class="fas fa-check-circle"></i> Unlimited Video Storage</li>
+          <li><i class="fas fa-check-circle"></i> Unlimited Cameras Included</li>
+          <li><i class="fas fa-check-circle"></i> Priority Installation</li>
+          <li><i class="fas fa-check-circle"></i> Custom AI Training</li>
+        </ul>
+        <button class="cta-button" onclick="openModal()">Request Quote</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="section-header reveal">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-container">
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          Does ApertureAI work with my existing cameras?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Yes! We integrate with 95% of existing security camera systems. We work with all major brands, though we recommend Axis and Lorex cameras for optimal AI performance.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          How long does installation take?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Most communities are fully installed within 1-2 days. We work around your schedule to minimize disruption to residents and visitors.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          How does the visitor QR code system work?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Residents generate one-time QR codes through their portal or app. Visitors scan the code at the kiosk, and if pre-approved, the gate opens automatically. No waiting, no phone calls.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          What if a plate is read incorrectly?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Our AI has 99.3% accuracy, but if there's an issue, visitors can use the AI voice agent to connect with their resident for manual approval, or contact your HOA board directly.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          Is there a contract?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>No long-term contracts required. Pay monthly and cancel anytime. Most communities stay because they see results immediately.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          What happens if we have a breach after installing?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Our 90-day 'Zero Incidents' guarantee means if you have any security breach within 90 days of installation, we work for free until you're protected.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-box reveal">
+      <h2>Don't Wait Until It's Too Late</h2>
+      <p>Every day you wait is another day someone could get hurt. Another day your HOA is liable. Another day residents don't feel safe in their own homes.</p>
+      <button class="cta-button" onclick="openModal()">Get Your Free Security Assessment</button>
+      <p style="margin-top: 20px; font-size: 0.95rem; color: rgba(255,255,255,0.5);">Limited slots available this month</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo">ApertureAI</div>
+    <p>&copy; 2026 ApertureAI. All rights reserved. Intelligent access control for modern communities.</p>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h3>Get Your Free Assessment</h3>
+      <p>See how ApertureAI can protect your community</p>
+      <form id="assessmentForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="John Smith" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="john@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required>
+        </div>
+        <div class="form-group">
+          <label for="community">Community Name</label>
+          <input type="text" id="community" name="community" placeholder="Your HOA or Community Name">
+        </div>
+        <div class="form-group">
+          <label for="package">Interested In</label>
+          <select id="package" name="package">
+            <option value="security">AI Security Package ($1,997/month)</option>
+            <option value="access">Full Access Control Package</option>
+            <option value="both">Not Sure - Need Consultation</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-button">Request Assessment</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Navigation scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('.nav');
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // Reveal animations on scroll
+    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+    const revealOnScroll = () => {
+      const windowHeight = window.innerHeight;
+      const elementVisible = 150;
+
+      revealElements.forEach(el => {
+        const elementTop = el.getBoundingClientRect().top;
+        if (elementTop < windowHeight - elementVisible) {
+          el.classList.add('active');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // FAQ Accordion
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    faqQuestions.forEach(question => {
+      question.addEventListener('click', () => {
+        const faqItem = question.parentElement;
+        const isActive = faqItem.classList.contains('active');
+
+        // Close all items
+        document.querySelectorAll('.faq-item').forEach(item => {
+          item.classList.remove('active');
+        });
+
+        // Open clicked item if it wasn't active
+        if (!isActive) {
+          faqItem.classList.add('active');
+        }
+      });
+    });
+
+    // Modal functions
+    function openModal() {
+      const modal = document.getElementById('modalOverlay');
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('modalOverlay');
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on overlay click
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('modalOverlay')) {
+        closeModal();
+      }
+    });
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    // Form submission
+    document.getElementById('assessmentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData);
+      console.log('Form submitted:', data);
+
+      // Show success message
+      const submitBtn = e.target.querySelector('.submit-button');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Request Sent!';
+      submitBtn.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+
+      setTimeout(() => {
+        closeModal();
+        e.target.reset();
+        submitBtn.textContent = originalText;
+        submitBtn.style.background = '';
+      }, 1500);
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // LPR Animation Real-time Clock
+    function updateLPRTime() {
+      const timeElement = document.getElementById('lpr-time');
+      if (timeElement) {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        timeElement.textContent = `${hours}:${minutes}:${seconds}`;
+      }
+    }
+
+    // Update time every second
+    setInterval(updateLPRTime, 1000);
+    updateLPRTime(); // Initial call
+  </script>
+</body>
+</html>
